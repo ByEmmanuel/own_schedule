@@ -268,6 +268,14 @@ export default function LeoOfferPanel({ curriculum, scheduledSubjects, onAdd, on
         </>
       )}
 
+      {!import.meta.env.DEV && (
+        <p className="subtitle leo-local-hint">
+          ¿Quieres descargar la oferta más reciente con tu cookie de LEO? Eso solo funciona con el proyecto abierto en tu
+          compu: <a href="https://github.com/ByEmmanuel/own_schedule#usarlo-en-tu-computadora-con-lo-de-leo" target="_blank" rel="noreferrer">
+          cómo instalarlo</a>.
+        </p>
+      )}
+
       <label className="btn-link leo-file">
         Cargar otro archivo de oferta
         <input type="file" accept="application/json,.json" onChange={handleFile} hidden />

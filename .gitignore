@@ -25,3 +25,10 @@ dist-ssr
 
 # Material de referencia que no hace falta publicar
 *.pdf
+
+# Entorno de Python y salidas del scraper
+.venv/
+__pycache__/
+scraper/data/
+.env
+.env.*

@@ -1,4 +1,4 @@
-// Puente local entre la web y el scraper de LEO (../leo_scraper/horaria.py).
+// Puente local entre la web y el scraper de LEO (scraper/horaria.py).
 // Solo existe mientras corre `npm run dev` (o `npm run preview`) en tu máquina.
 //
 // Seguridad:
@@ -10,11 +10,18 @@
 import { spawn } from 'node:child_process';
 import path from 'node:path';
 import fs from 'node:fs';
+import { fileURLToPath } from 'node:url';
 
-const ROOT = path.dirname(new URL(import.meta.url).pathname);
-const SCRAPER_DIR = path.resolve(process.env.LEO_SCRAPER_DIR || path.join(ROOT, '..', 'leo_scraper'));
+const ROOT = path.dirname(fileURLToPath(import.meta.url));
+// El scraper viene en scraper/; LEO_SCRAPER_DIR permite usar otra copia
+const SCRAPER_DIR = path.resolve(process.env.LEO_SCRAPER_DIR || path.join(ROOT, 'scraper'));
 const OFFER_DIR = path.join(ROOT, 'public', 'oferta');
-const PYTHON = process.env.LEO_PYTHON || 'python3';
+// Python del entorno que crea `npm run setup` (.venv); si no existe, el del sistema
+const VENV_PYTHON = process.platform === 'win32'
+  ? path.join(ROOT, '.venv', 'Scripts', 'python.exe')
+  : path.join(ROOT, '.venv', 'bin', 'python');
+const PYTHON = process.env.LEO_PYTHON || (fs.existsSync(VENV_PYTHON) ? VENV_PYTHON
+  : process.platform === 'win32' ? 'python' : 'python3');
 const CARRERA = 'ICOM';
 const LOCAL_HOSTS = new Set(['localhost', '127.0.0.1', '[::1]']);
 const TIMEOUT_MS = 10 * 60 * 1000;
@@ -99,7 +106,7 @@ function runScraper(args, cookie) {
         if (piece && piece.length >= 8) safe = safe.split(piece).join('[cookie oculta]');
       }
       // Rutas absolutas -> relativas, para que el registro se lea mejor
-      safe = safe.split(ROOT + path.sep).join('').split(SCRAPER_DIR + path.sep).join('leo_scraper/');
+      safe = safe.split(ROOT + path.sep).join('').split(SCRAPER_DIR + path.sep).join('scraper/');
       resolve({ code, output: safe.trim() });
     });
   });
@@ -115,7 +122,7 @@ async function handle(req, res, action) {
     return send(res, 415, { ok: false, error: 'Se esperaba JSON.' });
   }
   if (!fs.existsSync(path.join(SCRAPER_DIR, 'horaria.py'))) {
-    return send(res, 500, { ok: false, kind: 'scraper', error: `No encontré el scraper en ${SCRAPER_DIR}. Define LEO_SCRAPER_DIR con su ruta.` });
+    return send(res, 500, { ok: false, kind: 'scraper', error: `No encontré el scraper en ${SCRAPER_DIR}. Corre «npm run setup» o define LEO_SCRAPER_DIR con su ruta.` });
   }
   if (running) return send(res, 409, { ok: false, error: 'Ya hay una descarga en curso; espera a que termine.' });
 

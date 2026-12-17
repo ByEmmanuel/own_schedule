@@ -4,6 +4,8 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "start": "vite --open",
     "dev": "vite",
     "build": "vite build",
     "lint": "oxlint",

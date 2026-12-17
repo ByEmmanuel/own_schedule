@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Descarga la oferta de Ingeniería en Computación (ICOM, CUCEI) desde LEO con el scraper
-# de ../leo_scraper y la deja en public/oferta/ para que el organizador la lea.
+# de scraper/ y la deja en public/oferta/ para que el organizador la lea.
 #
 # Uso:   ./actualizar-oferta.sh 2027-A
 #
@@ -17,7 +17,9 @@ if [[ -z "$CICLO" ]]; then
 fi
 
 AQUI="$(cd "$(dirname "$0")" && pwd)"
-SCRAPER="${LEO_SCRAPER_DIR:-$AQUI/../leo_scraper}"
+SCRAPER="${LEO_SCRAPER_DIR:-$AQUI/scraper}"
+PYTHON="${LEO_PYTHON:-python3}"
+[[ -x "$AQUI/.venv/bin/python" && -z "${LEO_PYTHON:-}" ]] && PYTHON="$AQUI/.venv/bin/python"
 DESTINO="$AQUI/public/oferta"
 
 if [[ ! -f "$SCRAPER/horaria.py" ]]; then
@@ -36,7 +38,7 @@ export LEO_COOKIE
 cd "$SCRAPER"
 # --carrera ICOM: una sola petición en lugar de una por cada carrera del centro.
 # El organizador ya filtra las materias que te faltan según tu malla.
-python3 horaria.py --ciclo "$CICLO" --carrera ICOM --web-dir "$DESTINO" --sin-raw
+"$PYTHON" horaria.py --ciclo "$CICLO" --carrera ICOM --web-dir "$DESTINO" --sin-raw
 
 echo
 echo "Listo. Recarga el organizador: la oferta $CICLO aparece en el panel «Oferta de LEO»."

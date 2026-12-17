@@ -62,7 +62,7 @@ const PROBLEMS = [
   },
   {
     q: 'El botón no responde o dice que no hay conexión con el scraper',
-    a: 'La descarga solo funciona con la web abierta desde npm run dev en tu computadora. Si no, usa la terminal: ./actualizar-oferta.sh 2027-A dentro de la carpeta del organizador.',
+    a: 'La descarga solo funciona con la web abierta en tu computadora (npm start). Si no, usa la terminal: ./actualizar-oferta.sh 2027-A dentro de la carpeta del organizador.',
   },
 ];
 
@@ -84,7 +84,7 @@ async function callBridge(path, body) {
   } catch {
     /* respuesta no JSON */
   }
-  if (!data) throw new Error('No hay conexión con el scraper. ¿La web está abierta con npm run dev?');
+  if (!data) throw new Error('No hay conexión con el scraper. ¿La web está abierta con npm start?');
   return data;
 }
 
@@ -171,13 +171,13 @@ export default function LeoUpdateDialog({ open, onClose, defaultCiclo, onDownloa
         <section className="dialog-form">
           {bridge === 'sin-servidor' && (
             <div className="notice notice-error">
-              No hay conexión con el scraper desde esta página. Abre la web con <code>npm run dev</code>, o usa la terminal:{' '}
+              No hay conexión con el scraper desde esta página. Ábrela con <code>npm run setup</code> (o <code>npm start</code>), o usa la terminal:{' '}
               <code>./actualizar-oferta.sh {ciclo || '2027-A'}</code>
             </div>
           )}
           {bridge === 'sin-scraper' && (
             <div className="notice notice-error">
-              No encontré la carpeta <code>leo_scraper</code> junto al organizador. Colócala ahí o define <code>LEO_SCRAPER_DIR</code>.
+              No encontré el scraper en <code>scraper/horaria.py</code>. Corre <code>npm run setup</code> o define <code>LEO_SCRAPER_DIR</code>.
             </div>
           )}
 
