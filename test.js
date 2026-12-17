@@ -1,0 +1,22 @@
+import { parseRawSubjects } from './src/utils/parser.js';
+
+const text = `204868  IL364   REDES DE COMPUTADORAS   0/0
+• AXEL DANIEL SALDIVAR ZALDIVAR
+17/ago/2026 - 11/dic/2026
+Mar.    11:00-12:55     LC01 - EDIFICIO BETA
+Jue.    11:00-12:55     LC01 - EDIFICIO BETA
+
+204864  IL364   REDES DE COMPUTADORAS   0/0
+• BLANCA LORENA REYNOSO GOMEZ
+17/ago/2026 - 11/dic/2026
+Mar.    11:00-12:55     LC04 - LABORATORIO DEDUCT1
+Jue.    11:00-12:55     LC04 - LABORATORIO DEDUCT1
+204865  IL364   REDES DE COMPUTADORAS   0/0
+• BLANCA LORENA REYNOSO GOMEZ
+17/ago/2026 - 11/dic/2026
+Lun.    09:00-10:55     LC01 - EDIFICIO BETA
+Mié.    09:00-10:55     LC01 - EDIFICIO BETA
+
+Aprendizaje maquina`;
+
+console.log(JSON.stringify(parseRawSubjects(text), null, 2));

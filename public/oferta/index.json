@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "datasets": [
+    {
+      "archivo": "horarios_2027-A_ICOM.json",
+      "ciclo": "2027-A",
+      "carrera": {
+        "id": "ICOM",
+        "nombre": "INGENIERIA EN COMPUTACION"
+      },
+      "centro": {
+        "id": "D",
+        "siglas": "CUCEI",
+        "nombre": "C.U. DE CS. EXACTAS E ING."
+      },
+      "generado": "2026-12-17T19:17:35+00:00",
+      "sintetico": false,
+      "total_secciones": 803
+    },
+    {
+      "archivo": "horarios_2027-A.json",
+      "ciclo": "2027-A",
+      "carrera": {
+        "id": "TODAS",
+        "nombre": null
+      },
+      "centro": {
+        "id": null,
+        "siglas": "CUCEI",
+        "nombre": null
+      },
+      "generado": "2026-11-19T16:36:21+00:00",
+      "sintetico": false,
+      "total_secciones": 4719
+    }
+  ]
+}
